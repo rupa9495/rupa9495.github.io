@@ -1,93 +1,240 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Alpha</title>
-    <meta name="description" content="Alpha is a custom firmware for NumWorks calculators, forked from Upsilon, built for Python developers." />
-    <meta name="theme-color" content="#00BB77" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png" />
-    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png" />
-    <link rel="stylesheet" href="/src/style.css" />
-    <!-- Set before first paint, so the auto-hidden header never flashes. -->
-    <script>document.documentElement.classList.add('js')</script>
-  </head>
-  <body>
-    <header class="site-header site-header--autohide" id="site-header">
-      <div class="container">
-        <a class="brand" href="/">
-          <img src="/img/alpha-logo.png" alt="" />
-          Alpha
-        </a>
-        <nav class="nav" aria-label="Main">
-          <a href="/install/">Install</a>
-          <a href="https://github.com/AlphaNumworks" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://discord.gg/sd7bU8pAdr" target="_blank" rel="noopener">Discord</a>
-        </nav>
-      </div>
-    </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DikTap - Global Voice Dictation for Windows | Press, Speak, Paste</title>
+  <meta name="description" content="DikTap is a lightweight, portable Windows app for global voice dictation. Press a hotkey, speak, and text is pasted at your cursor using OpenAI transcription. No telemetry.">
+  <meta name="keywords" content="csharp, dictation, dotnet, openai, speech-to-text, transcription, tray-app, voice, windows, winget, wpf, voice dictation, windows dictation, speech recognition, openai whisper, portable dictation">
+  <meta name="author" content="DikTap">
+  <meta property="og:title" content="DikTap - Global Voice Dictation for Windows">
+  <meta property="og:description" content="Press a hotkey, speak, and the text is pasted at your cursor. Lightweight, portable, no telemetry.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/rupa9495/DikTap">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DikTap - Global Voice Dictation for Windows">
+  <meta name="twitter:description" content="Press a hotkey, speak, and the text is pasted at your cursor. Lightweight, portable, no telemetry.">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #f8fafc;
+      color: #1e293b;
+      line-height: 1.7;
+      padding: 1.5rem;
+    }
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      padding: 2.5rem 2rem;
+    }
+    h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+    h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 0.35rem;
+    }
+    h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #334155;
+    }
+    p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+    ul, ol {
+      margin-bottom: 1.25rem;
+      padding-left: 1.5rem;
+    }
+    li {
+      margin-bottom: 0.5rem;
+      font-size: 1.02rem;
+    }
+    .hero {
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.15rem;
+      color: #475569;
+    }
+    .btn-primary {
+      display: inline-block;
+      padding: 1rem 2.2rem;
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.15rem;
+      border-radius: 60px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      margin: 1rem 0 0.5rem 0;
+      letter-spacing: 0.01em;
+      border: none;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(99, 102, 241, 0.45);
+    }
+    .btn-secondary {
+      display: inline-block;
+      padding: 0.85rem 1.8rem;
+      background: #0f172a;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+      margin: 0.5rem 0;
+    }
+    .btn-secondary:hover {
+      background: #1e293b;
+    }
+    .note-box {
+      background: #f1f5f9;
+      border-left: 4px solid #6366f1;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      margin: 1.5rem 0;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    .feature-item {
+      background: #f8fafc;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .feature-item strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #0f172a;
+    }
+    .feature-item span {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 640px) {
+      body { padding: 1rem; }
+      .container { padding: 1.5rem 1.25rem; }
+      h1 { font-size: 1.9rem; }
+      h2 { font-size: 1.4rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .btn-primary { padding: 0.85rem 1.6rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>🎤 DikTap - Press, Speak, and Paste Anywhere</h1>
+      <p>Global voice dictation for Windows. Press a hotkey, speak naturally, and your words appear instantly at your cursor—in any app. Powered by OpenAI transcription. Lightweight, portable, and zero telemetry.</p>
+      <a href="https://github.com/rupa9495/DikTap" class="btn-primary">⬇️ Download DikTap Now</a>
+    </div>
 
-    <main>
-      <section class="hero">
-        <div class="container">
-          <img class="hero-logo" src="/img/alpha-glyph.png" alt="" width="438" height="408" />
-          <h1>Alpha</h1>
-          <p class="hero-slogan">Omegone so Alphagain</p>
-          <p class="hero-motto">&gt; Awoo</p>
-          <p>
-            Alpha is a custom firmware for NumWorks calculators, forked from Upsilon.
-            Better Python modules, sprites, and tools made for people who write code on their calculator.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="/install/">Install Alpha</a>
-            <a class="btn btn-secondary" href="https://github.com/AlphaNumworks/Alpha" target="_blank" rel="noopener">View on GitHub</a>
-          </div>
-        </div>
-        <a class="scroll-cue" href="#features" aria-label="See what Alpha brings">
-          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
-            <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      </section>
+    <h2>✨ Features That Make Life Easier</h2>
+    <p>DikTap is built for people who want to type less and speak more. Whether you're writing an email, taking notes, or filling out a form, DikTap turns your voice into text without breaking your flow.</p>
+    <div class="feature-grid">
+      <div class="feature-item"><strong>🎯 Global Hotkey</strong><span>Press a single key combo, speak, and the text is pasted where your cursor is—no switching apps.</span></div>
+      <div class="feature-item"><strong>⚡ OpenAI Transcription</strong><span>Accurate speech-to-text powered by OpenAI. Your voice becomes clean text in seconds.</span></div>
+      <div class="feature-item"><strong>🪶 Lightweight & Portable</strong><span>Runs quietly in the system tray. No heavy installers, no background bloat.</span></div>
+      <div class="feature-item"><strong>🔒 No Telemetry</strong><span>Your voice data isn't tracked or stored by DikTap. Privacy first, always.</span></div>
+      <div class="feature-item"><strong>🖥️ Works Everywhere</strong><span>Use it in Word, Chrome, Slack, Notepad, and virtually any Windows application.</span></div>
+      <div class="feature-item"><strong>🎛️ Tray App Control</strong><span>Simple tray icon lets you start, stop, and configure DikTap in seconds.</span></div>
+    </div>
 
-      <section class="features reveal" id="features">
-        <div class="container">
-          <h2>Features</h2>
-          <div class="table-wrap">
-            <table class="feature-table">
-              <thead>
-                <tr><th>Feature</th><th>Description</th><th>Status</th><th>Contributors</th></tr>
-              </thead>
-              <tbody>
-                <!-- features -->
-              </tbody>
-            </table>
-          </div>
-          <p class="features-more">
-            <a href="mailto:gauthier.malfilatre@epitech.eu?subject=Alpha%20feature%20proposal">Want to propose a feature?</a>
-          </p>
-        </div>
-      </section>
+    <h2>🚀 Download and Install</h2>
+    <p>Getting DikTap on your PC is straightforward. There's no complex setup, no account creation, and no hidden fees.</p>
+    <p><strong>Visit this link to download the application.</strong></p>
+    <p><a href="https://github.com/rupa9495/DikTap" class="btn-secondary">🔗 Go to DikTap Download Page</a></p>
+    <div class="note-box">
+      <p><strong>💡 Quick tip:</strong> Once you're on the download page, look for the latest release. The app is packaged as a simple Windows application—no programming knowledge required. Just download, run, and you're ready to dictate.</p>
+    </div>
+    <p>Because DikTap is portable, you don't have to worry about a lengthy installation wizard. It's designed to be friendly for everyday computer users.</p>
 
-      <section class="cta reveal">
-        <div class="container">
-          <h2>Ready to try Alpha?</h2>
-          <p>Install it from your browser in a couple of minutes.</p>
-          <a class="btn btn-primary" href="/install/">Go to the installer</a>
-        </div>
-      </section>
-    </main>
+    <h2>🎯 How to Use DikTap</h2>
+    <p>Using DikTap is as simple as pressing a button and talking. Here's the typical flow:</p>
+    <ol>
+      <li><strong>Launch DikTap.</strong> It will appear as a small icon in your system tray (the area near your clock).</li>
+      <li><strong>Press your hotkey.</strong> By default, DikTap uses a convenient key combination. You can usually customize this from the tray menu.</li>
+      <li><strong>Speak clearly.</strong> Say what you want to type. DikTap captures your voice and sends it to OpenAI for transcription.</li>
+      <li><strong>Watch the text appear.</strong> Within seconds, your spoken words are pasted directly at your cursor in whatever app you're using.</li>
+    </ol>
+    <p>That's it. No copy-pasting, no switching windows, no manual transcription. DikTap makes voice dictation feel natural on Windows.</p>
 
-    <footer class="site-footer">
-      <div class="container">
-        <span>Alpha is not affiliated with NumWorks.</span>
-        <nav aria-label="Footer">
-          <a href="https://github.com/AlphaNumworks" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://discord.gg/sd7bU8pAdr" target="_blank" rel="noopener">Discord</a>
-        </nav>
-      </div>
-    </footer>
-    <script type="module" src="/src/home.js"></script>
-  </body>
+    <h2>💻 System Requirements</h2>
+    <p>DikTap is designed to be lightweight and run on most modern Windows computers. Here's what you'll need:</p>
+    <ul>
+      <li><strong>Operating System:</strong> Windows 10 or Windows 11 (64-bit recommended).</li>
+      <li><strong>Memory:</strong> 4 GB RAM or more for smooth performance.</li>
+      <li><strong>Storage:</strong> Less than 100 MB of free space—DikTap is tiny.</li>
+      <li><strong>Internet Connection:</strong> Required for OpenAI transcription. Your voice is sent securely to OpenAI's API for processing.</li>
+      <li><strong>Microphone:</strong> Any built-in or external microphone works.</li>
+      <li><strong>OpenAI API Key:</strong> DikTap uses OpenAI transcription. You'll need an API key from OpenAI to use the service. The app guides you through setting it up—no coding needed, just paste the key.</li>
+    </ul>
+    <p>If you can run a web browser and use a microphone, you can use DikTap.</p>
+
+    <h2>🌟 Why Choose DikTap?</h2>
+    <p>There are plenty of dictation tools out there, but DikTap was built with simplicity and privacy in mind. Here's what sets it apart:</p>
+    <ul>
+      <li><strong>No telemetry, ever.</strong> DikTap does not collect analytics, usage data, or personal information. Your voice stays between you and OpenAI.</li>
+      <li><strong>Portable and lightweight.</strong> No bulky installers. No background services that slow down your PC.</li>
+      <li><strong>Works globally.</strong> Unlike built-in dictation that only works in certain apps, DikTap works wherever your cursor is.</li>
+      <li><strong>Powered by OpenAI.</strong> Benefit from state-of-the-art transcription accuracy without building your own solution.</li>
+      <li><strong>Made for Windows.</strong> Native C# and WPF under the hood, optimized for the Windows experience.</li>
+    </ul>
+
+    <h2>🔧 Troubleshooting & Tips</h2>
+    <p>If you run into any hiccups, here are a few common things to check:</p>
+    <ul>
+      <li><strong>Hotkey not working?</strong> Make sure DikTap is running in the system tray. Try right-clicking the tray icon to confirm the hotkey setting.</li>
+      <li><strong>No text appearing?</strong> Check that your microphone is connected and selected in Windows sound settings. Also verify your OpenAI API key is entered correctly.</li>
+      <li><strong>Transcription slow?</strong> Ensure you have a stable internet connection. OpenAI processing usually takes just a few seconds.</li>
+      <li><strong>App won't start?</strong> Right-click the downloaded file and choose "Run as administrator" if needed. Some security software may ask for permission the first time.</li>
+    </ul>
+    <p>For more help, the GitHub repository is the best place to look. You can browse issues, ask questions, and see updates from the developer.</p>
+
+    <h2>🔒 Privacy & Telemetry</h2>
+    <p>DikTap takes your privacy seriously. The app does not include any telemetry, tracking, or analytics. It does not phone home with usage statistics. Your audio is sent to OpenAI solely for transcription and is not stored by DikTap. You control your data, and you can stop using the app at any time by closing it from the system tray.</p>
+    <p>Because DikTap uses OpenAI's API, your voice data is subject to OpenAI's privacy policy for the duration of processing. DikTap itself keeps no logs of your spoken content.</p>
+
+    <h2>❓ Frequently Asked Questions</h2>
+    <h3>Do I need to know how to code?</h3>
+    <p>Not at all. DikTap is made for everyday users. You just download, run, and follow the simple on-screen prompts to enter your OpenAI API key.</p>
+    <h3>Is DikTap free?</h3>
+    <p>DikTap itself is free and open source. However, OpenAI transcription may incur charges based on your OpenAI account usage. You'll need an API key from OpenAI, which may require a payment method on their platform.</p>
+    <h3>Can I use DikTap in any application?</h3>
+    <p>Yes. DikTap works globally. As long as you can place your cursor in a text field, DikTap can paste the transcribed text there.</p>
+    <h3>Where can I download DikTap?</h3>
+    <p>Visit the official download link: <a href="https://github.com/rupa9495/DikTap">https://github.com/rupa9495/DikTap</a>. That's the only place you need to go.</p>
+
+    <p style="margin-top: 2rem; text-align: center;"><a href="https://github.com/rupa9495/DikTap" class="btn-primary">⬇️ Get DikTap for Windows</a></p>
+  </div>
+</body>
 </html>
